@@ -1,0 +1,29 @@
+{
+  "name": "junkyo-cli",
+  "version": "1.0.0",
+  "description": "Zero-dependency JIS X 8341-3:2016 & WCAG 2.2 AA / EAA accessibility CI/CD gate CLI and GitHub Action powered by Junkyo.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://junkyo.jp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/junkyojp-stack/junkyo-action.git"
+  },
+  "bin": {
+    "junkyo": "./bin/junkyo-cli.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "accessibility",
+    "wcag",
+    "wcag22",
+    "jis-x-8341-3",
+    "vpat",
+    "eaa",
+    "a11y",
+    "axe-core",
+    "github-action"
+  ]
+}

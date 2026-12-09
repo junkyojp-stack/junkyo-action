@@ -1,0 +1,48 @@
+name: 'Junkyo Accessibility Gate (JIS X 8341-3 / WCAG 2.2)'
+description: 'Run headless Chromium + axe-core + WCAG 2.2 accessibility CI checks for JIS X 8341-3 and EN 301 549 (EAA).'
+author: 'Junkyo (https://junkyo.jp)'
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  url:
+    description: 'Target public URL to inspect (e.g. https://example.com)'
+    required: true
+  standard:
+    description: 'Compliance standard to evaluate (jis2016 or wcag22)'
+    required: false
+    default: 'jis2016'
+  fail-on:
+    description: 'Minimum severity level that fails the CI check (critical, serious, moderate, minor)'
+    required: false
+    default: 'serious'
+  api-key:
+    description: 'Optional Junkyo Pro/Agency API key (jk_live_...) for higher workspace limits'
+    required: false
+    default: ''
+  api-url:
+    description: 'Junkyo API base URL'
+    required: false
+    default: 'https://junkyo.jp'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Run Junkyo Accessibility Scan
+      shell: bash
+      env:
+        JUNKYO_TARGET_URL: ${{ inputs.url }}
+        JUNKYO_STANDARD: ${{ inputs.standard }}
+        JUNKYO_FAIL_ON: ${{ inputs.fail-on }}
+        JUNKYO_API_KEY: ${{ inputs.api-key }}
+        JUNKYO_API_URL: ${{ inputs.api-url }}
+      run: |
+        node "${{ github.action_path }}/bin/junkyo-cli.js" scan "$JUNKYO_TARGET_URL" \
+          --standard "$JUNKYO_STANDARD" \
+          --fail-on "$JUNKYO_FAIL_ON" \
+          --api-url "$JUNKYO_API_URL"
